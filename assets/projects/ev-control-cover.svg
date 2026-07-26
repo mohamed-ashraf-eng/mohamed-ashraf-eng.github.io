@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-labelledby="title desc">
+<title id="title">STM32 electric vehicle control module</title>
+<desc id="desc">Stylized embedded controller connected to electric vehicle telemetry signals.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0" stop-color="#122b47"/>
+    <stop offset="1" stop-color="#07111f"/>
+  </linearGradient>
+  <linearGradient id="chip" x1="0" x2="1">
+    <stop offset="0" stop-color="#173859"/>
+    <stop offset="1" stop-color="#102238"/>
+  </linearGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="8" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1000" height="700" rx="34" fill="url(#bg)"/>
+<g opacity=".16" stroke="#89a7c3">
+  <path d="M0 100h1000M0 200h1000M0 300h1000M0 400h1000M0 500h1000M0 600h1000"/>
+  <path d="M100 0v700M200 0v700M300 0v700M400 0v700M500 0v700M600 0v700M700 0v700M800 0v700M900 0v700"/>
+</g>
+<g stroke="#49d9e8" stroke-width="4" fill="none" opacity=".8">
+  <path d="M150 195h110v95h76"/>
+  <path d="M150 505h110v-95h76"/>
+  <path d="M664 290h78v-92h110"/>
+  <path d="M664 410h78v92h110"/>
+</g>
+<g fill="#49d9e8">
+  <circle cx="150" cy="195" r="8"/><circle cx="150" cy="505" r="8"/>
+  <circle cx="852" cy="198" r="8"/><circle cx="852" cy="502" r="8"/>
+</g>
+<g transform="translate(335 180)">
+  <rect width="330" height="340" rx="34" fill="url(#chip)" stroke="#49d9e8" stroke-opacity=".4" stroke-width="3"/>
+  <g stroke="#89a7c3" stroke-width="9">
+    <path d="M35-20v40M80-20v40M125-20v40M170-20v40M215-20v40M260-20v40M305-20v40"/>
+    <path d="M35 320v40M80 320v40M125 320v40M170 320v40M215 320v40M260 320v40M305 320v40"/>
+    <path d="M-20 45h40M-20 90h40M-20 135h40M-20 180h40M-20 225h40M-20 270h40"/>
+    <path d="M310 45h40M310 90h40M310 135h40M310 180h40M310 225h40M310 270h40"/>
+  </g>
+  <rect x="50" y="58" width="230" height="222" rx="20" fill="#091626" stroke="#274d6d"/>
+  <text x="165" y="128" fill="#49d9e8" font-family="ui-monospace,monospace" font-weight="700" font-size="34" text-anchor="middle">STM32</text>
+  <text x="165" y="169" fill="#f4f8fc" font-family="ui-monospace,monospace" font-size="19" text-anchor="middle">EV CONTROL</text>
+  <text x="165" y="204" fill="#8fa1b7" font-family="ui-monospace,monospace" font-size="15" text-anchor="middle">FIRMWARE MODULE</text>
+  <path d="M104 239h122" stroke="#49d9e8" stroke-width="4" stroke-dasharray="8 8" filter="url(#glow)"/>
+</g>
+<g font-family="ui-monospace,monospace">
+  <g transform="translate(84 126)">
+    <rect width="144" height="76" rx="14" fill="#102238" stroke="#294d6b"/>
+    <text x="18" y="29" fill="#8fa1b7" font-size="13">MODE</text>
+    <text x="18" y="56" fill="#f4f8fc" font-size="20" font-weight="700">SPORT</text>
+  </g>
+  <g transform="translate(84 496)">
+    <rect width="144" height="76" rx="14" fill="#102238" stroke="#294d6b"/>
+    <text x="18" y="29" fill="#8fa1b7" font-size="13">REGEN</text>
+    <text x="18" y="56" fill="#49d9e8" font-size="20" font-weight="700">ACTIVE</text>
+  </g>
+  <g transform="translate(772 126)">
+    <rect width="144" height="76" rx="14" fill="#102238" stroke="#294d6b"/>
+    <text x="18" y="29" fill="#8fa1b7" font-size="13">UART</text>
+    <text x="18" y="56" fill="#f4f8fc" font-size="20" font-weight="700">115200</text>
+  </g>
+  <g transform="translate(772 496)">
+    <rect width="144" height="76" rx="14" fill="#102238" stroke="#294d6b"/>
+    <text x="18" y="29" fill="#8fa1b7" font-size="13">SOC</text>
+    <text x="18" y="56" fill="#49d9e8" font-size="20" font-weight="700">99.8%</text>
+  </g>
+</g>
+<text x="500" y="630" fill="#8fa1b7" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">Embedded C · STM32 HAL · UART Telemetry</text>
+</svg>
