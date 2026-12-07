@@ -640,6 +640,10 @@ html[data-theme="light"] .terminal-card {
   padding: 34px;
 }
 
+.project-card-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .project-image {
   display: grid;
   min-height: 370px;
