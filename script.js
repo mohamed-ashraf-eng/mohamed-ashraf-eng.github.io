@@ -10,23 +10,21 @@
   const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
   const sections = [...document.querySelectorAll("main section[id]")];
 
-  // Set footer year automatically.
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
-  // Restore the visitor's preferred color theme.
-  const storedTheme = localStorage.getItem("portfolio-theme");
-  const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-  root.dataset.theme = storedTheme || (systemPrefersLight ? "light" : "dark");
+  // Theme preference: remember the visitor's selection when storage is available.
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
+  const prefersLight = window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches;
+  root.dataset.theme = savedTheme || (prefersLight ? "light" : "dark");
 
   themeToggle?.addEventListener("click", () => {
     const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = nextTheme;
-    localStorage.setItem("portfolio-theme", nextTheme);
+    try { localStorage.setItem("portfolio-theme", nextTheme); } catch (_) {}
   });
 
-  // Mobile navigation.
   const closeNavigation = () => {
     navigation?.classList.remove("open");
     navToggle?.setAttribute("aria-expanded", "false");
@@ -36,68 +34,48 @@
   navToggle?.addEventListener("click", () => {
     const isOpen = navigation?.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
-    navToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
+    navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
   });
 
-  navigation?.querySelectorAll("a").forEach((link) => {
+  navigation?.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", closeNavigation);
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeNavigation();
-    }
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeNavigation();
   });
 
-  // Header state while scrolling.
-  const updateHeader = () => {
-    header?.classList.toggle("scrolled", window.scrollY > 20);
-  };
-
+  const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 18);
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  // Reveal sections as they enter the viewport.
   const revealElements = document.querySelectorAll(".reveal");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => element.classList.add("visible"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealElements.forEach(element => element.classList.add("visible"));
   } else {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealElements.forEach((element) => revealObserver.observe(element));
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10 });
+    revealElements.forEach(element => revealObserver.observe(element));
   }
 
-  // Highlight the current navigation section.
   if ("IntersectionObserver" in window && sections.length) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          navLinks.forEach((link) => {
-            const matches = link.getAttribute("href") === `#${entry.target.id}`;
-            link.classList.toggle("active", matches);
-          });
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
         });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-
-    sections.forEach((section) => sectionObserver.observe(section));
+      });
+    }, { rootMargin: "-32% 0px -58% 0px", threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
   }
 })();

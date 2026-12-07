@@ -1,154 +1,88 @@
-# دليل نشر الموقع على GitHub Pages — للمبتدئ
+# دليل رفع تحديثات الـ Portfolio على GitHub Pages
 
-الموقع جاهز تقنيًا. المطلوب منك فقط رفع محتويات هذا المجلد إلى Repository صحيح.
+الدليل ده مخصص لتحديث الموقع الحالي بدون حذف الـ CV أو الصور أو أي ملفات موجودة في مجلد `assets`.
 
-## 1. فك الضغط
+![خطوات رفع التحديث](UPLOAD_WORKFLOW.svg)
 
-فك ملف ZIP في مكان واضح، مثل:
+## الملفات الموجودة في الباكدج
 
-```text
-D:\GitHub\mohamed-ashraf-eng.github.io
-```
+بعد فك الضغط هتلاقي:
 
-المهم أن ترى `index.html` مباشرة داخل المجلد، وليس داخل مجلد إضافي متداخل.
+- `index.html` — محتوى الموقع والأقسام.
+- `styles.css` — التصميم والألوان والتجاوب مع الموبايل.
+- `script.js` — القائمة، الوضع الليلي/الفاتح، وتأثيرات الظهور.
+- `README.md` — وصف الموقع على GitHub.
+- `DEPLOYMENT_GUIDE_AR.md` — دليل الرفع باللغة العربية.
+- `UPLOAD_WORKFLOW.svg` — رسم يوضح خطوات النشر.
 
-## 2. أنشئ Repository على GitHub
+## قبل ما تبدأ
 
-1. افتح GitHub وسجل الدخول بحساب `mohamed-ashraf-eng`.
-2. اضغط **New repository**.
-3. اكتب الاسم حرفيًا:
+1. نزّل ملف ZIP وفك الضغط.
+2. افتح مجلد الملفات الناتج.
+3. **ما تمسحش مجلد `assets` الموجود في مستودع GitHub.** الموقع الجديد ما زال بيستخدم الـ CV والـ favicon وصور بعض المشاريع الموجودة فيه.
+4. ارفع ملفات الباكدج الستة إلى جذر المستودع، ولا ترفع مجلد `assets` من جديد.
 
-```text
-mohamed-ashraf-eng.github.io
-```
+## خطوات الرفع
 
-4. اختر **Public**.
-5. لا تضف README أو `.gitignore` لأن الملفات موجودة بالفعل.
-6. اضغط **Create repository**.
+### 1. افتح مستودع الموقع
 
-## 3. ارفع الملفات باستخدام GitHub Desktop
+افتح الرابط:
 
-1. افتح GitHub Desktop.
-2. اختر:
+https://github.com/mohamed-ashraf-eng/mohamed-ashraf-eng.github.io
 
-```text
-File → Add Local Repository
-```
+### 2. افتح صفحة رفع الملفات
 
-3. اختر مجلد الموقع بعد فك الضغط.
-4. إذا طلب إنشاء Repository محلي، وافق.
-5. في خانة Summary اكتب:
+- تأكد إنك على فرع `main`.
+- اضغط **Add file**.
+- اختار **Upload files**.
 
-```text
-feat: publish initial portfolio website
-```
+### 3. ارفع الملفات
 
-6. اضغط **Commit to main**.
-7. اضغط **Publish repository** أو **Push origin**.
-8. تأكد أن اسم المستودع هو:
+من المجلد اللي فكيت ضغطه، اسحب الملفات الستة التالية إلى صفحة GitHub:
 
-```text
-mohamed-ashraf-eng.github.io
-```
+- `index.html`
+- `styles.css`
+- `script.js`
+- `README.md`
+- `DEPLOYMENT_GUIDE_AR.md`
+- `UPLOAD_WORKFLOW.svg`
 
-وأنه Public.
+لا تسحب ملف ZIP نفسه. ولا ترفع الملفات داخل مجلد فرعي؛ لازم تكون في جذر المستودع بجوار `index.html` القديم.
 
-## 4. فعّل GitHub Pages
+### 4. احفظ التغييرات
 
-غالبًا User Site بهذا الاسم ينشر تلقائيًا. للتأكد:
+- انزل لأسفل الصفحة.
+- في خانة Commit message اكتب: `Update portfolio website`
+- اختار **Commit directly to the main branch**.
+- اضغط **Commit changes**.
 
-1. افتح المستودع على GitHub.
-2. ادخل:
+لو GitHub سألك عن استبدال الملفات الموجودة، وافق على استبدال الملفات الستة المذكورة فقط.
 
-```text
-Settings → Pages
-```
+### 5. افتح الموقع بعد النشر
 
-3. عند **Source** اختر:
+افتح:
 
-```text
-Deploy from a branch
-```
+https://mohamed-ashraf-eng.github.io/
 
-4. عند **Branch** اختر:
+انتظر دقيقة أو دقيقتين، وبعدها اعمل تحديث إجباري للصفحة:
 
-```text
-main
-```
+- Windows: `Ctrl + F5`
+- Mac: `Cmd + Shift + R`
 
-5. اختر:
+## مهم جدًا
 
-```text
-/(root)
-```
+- لا تحذف `assets/`.
+- لا تحذف ملف الـ CV الموجود داخل `assets/documents/`.
+- لا تغيّر اسم `index.html` أو `styles.css` أو `script.js`.
+- صور PrecisionDrive مرتبطة بمستودع المشروع العام، أما صور المشاريع القديمة والـ CV والـ favicon فتُحمّل من `assets/` الموجودة في مستودع الموقع.
+- لو الموقع لم يتحدث بعد عدة دقائق، افتح تبويب **Actions** في GitHub وتأكد أن عملية GitHub Pages اكتملت بنجاح.
 
-6. اضغط **Save**.
+## بعد الرفع
 
-رابط الموقع:
+راجع الموقع على الموبايل والكمبيوتر، وافتح الروابط التالية للتأكد من عملها:
 
-```text
-https://mohamed-ashraf-eng.github.io
-```
-
-## 5. اختبر الموقع
-
-افتح الرابط في:
-
-- نافذة Incognito.
-- الهاتف.
-- اللابتوب.
-
-اختبر:
-
-- زر Download CV.
-- GitHub.
-- LinkedIn.
-- Email.
-- روابط المشروعين.
-- Dark / Light mode.
-- قائمة الهاتف.
-
-## 6. تعديلات مهمة بعد تحسين GitHub
-
-افتح `index.html` في VS Code وابحث عن:
-
-```text
-STM32 Electric Vehicle Control Module
-```
-
-حدّث اسم المشروع ووصفه عندما تنشر النسخة الكاملة من EV Dashboard and ADAS.
-
-أضف زر Demo داخل `project-actions` عندما يصبح الفيديو جاهزًا، مثل:
-
-```html
-<a class="text-link" href="PUT_YOUTUBE_LINK_HERE" target="_blank" rel="noopener">
-  Watch demo
-</a>
-```
-
-## 7. تحديث الـCV
-
-استبدل الملف الموجود هنا:
-
-```text
-assets/documents/Mohamed_Ashraf_Ramadan_Embedded_Systems_CV.pdf
-```
-
-بنفس الاسم بالضبط، ثم Commit وPush.
-
-## 8. تحديث الموقع لاحقًا
-
-بعد أي تعديل:
-
-1. احفظ الملفات.
-2. افتح GitHub Desktop.
-3. اكتب Commit Message، مثل:
-
-```text
-feat: add EV dashboard demo
-```
-
-4. اضغط **Commit to main**.
-5. اضغط **Push origin**.
-
-GitHub Pages سيعيد نشر النسخة الجديدة.
+- GitHub وLinkedIn والبريد الإلكتروني.
+- CV.
+- PrecisionDrive repository, report, and presentation.
+- باقي مستودعات المشاريع.
+- روابط كورسات Mahara-Tech.
